@@ -1,1 +1,1 @@
-const APP={"code": 7, "version": "1.6", "notes": ["Last time box at the top of every exercise, with weight, reps and date"]};
+const APP={"code": 8, "version": "1.7", "notes": ["Removed the Trained with box from workouts"]};
