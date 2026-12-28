@@ -20,9 +20,10 @@ import java.io.OutputStream;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
-    private static final int SAVE = 1, OPEN = 2, MAX = 5 * 1024 * 1024;
+    private static final int SAVE = 1, OPEN = 2, PICK = 3, MAX = 5 * 1024 * 1024;
     private WebView web;
     private String pending;
+    private ValueCallback<Uri[]> chooser;
 
     /** Called from the app's own page only: the WebView never loads anything outside android_asset. */
     private class Bridge {
@@ -44,6 +45,18 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == PICK) {
+            Uri[] out = null;
+            if (res == RESULT_OK && data != null) {
+                if (data.getClipData() != null) {
+                    out = new Uri[data.getClipData().getItemCount()];
+                    for (int i = 0; i < out.length; i++) out[i] = data.getClipData().getItemAt(i).getUri();
+                } else if (data.getData() != null) out = new Uri[] { data.getData() };
+            }
+            if (chooser != null) chooser.onReceiveValue(out);
+            chooser = null;
+            return;
+        }
         if (res != RESULT_OK || data == null || data.getData() == null) return;
         if (req == SAVE) {
             boolean ok = false;
@@ -89,6 +102,16 @@ public class MainActivity extends Activity {
                     .setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { r.cancel(); } });
                 if (cancel) b.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { r.cancel(); } });
                 b.show();
+                return true;
+            }
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (chooser != null) chooser.onReceiveValue(null);
+                chooser = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                    .putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*", "application/pdf", "application/json" })
+                    .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try { startActivityForResult(i, PICK); }
+                catch (Exception e) { chooser = null; Toast.makeText(MainActivity.this, "No file app found on this phone", Toast.LENGTH_LONG).show(); return false; }
                 return true;
             }
             @Override public boolean onJsAlert(WebView v, String u, String m, JsResult r) { return ask(m, r, false); }

@@ -2,7 +2,7 @@
 # Copies the app into docs/ (iPhone web app, served by GitHub Pages) and ios/www (iOS app). Contains no personal sheets.
 set -e; cd "$(dirname "$0")"
 for d in docs ios/www; do
-  rm -rf $d; mkdir -p $d; cp assets/* $d/
+  rm -rf $d; mkdir -p $d; cp -r assets/* $d/
   echo '/* no sheets built in */' > $d/personal.js; echo "const APP=$(cat version.json);" > $d/version.js
 done
 cp web/* docs/; touch docs/.nojekyll

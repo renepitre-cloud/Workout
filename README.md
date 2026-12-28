@@ -1,6 +1,6 @@
 # Workout
 
-114 exercises with animated demos, a weekly and monthly schedule, a custom plan builder, ranks for each muscle area and an injury filter. Works offline. By RPautomation.
+114 exercises with animated demos, a weekly and monthly schedule, a custom plan builder, ranks for each muscle area, an injury filter, and gym sheets read from a photo or PDF on the phone. Works offline. By RPautomation.
 
 ## Install
 
@@ -21,5 +21,7 @@ Plans, weights and injury settings stay on the device. The daily update check re
 3. Commit and push. Installed apps see the new version within a day.
 
 The drawings, tips and injury filter are general guidance, not medical advice.
+
+Sheet reading uses PDF.js and Tesseract.js-core, both under the Apache License 2.0 (see `assets/lib`).
 
 © 2026 RPautomation
