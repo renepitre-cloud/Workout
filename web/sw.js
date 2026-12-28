@@ -1,5 +1,5 @@
 /* Online: always the newest files. Offline: the last copy. */
-const C='workout',F=['./','index.html','version.js','personal.js','anim.js','data.js','injury.js','app.js','about.js','custom.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='workout',F=['./','index.html','version.js','personal.js','anim.js','data.js','injury.js','library.js','ranks.js','app.js','about.js','custom.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

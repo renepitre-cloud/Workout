@@ -4,11 +4,12 @@ on:
   push:
     paths: ['ios/**', 'version.json', '.github/workflows/ios.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 30
+    concurrency: {group: ios, cancel-in-progress: true}
     steps:
       - uses: actions/checkout@v4
       - run: which xcodegen || brew install xcodegen
@@ -27,3 +28,8 @@ jobs:
           name: Workout-unsigned-ipa
           path: ios/Workout-unsigned.ipa
           if-no-files-found: error
+      - name: Post to Releases
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          VN=$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')
+          gh release create "ios-v$VN" ios/Workout-unsigned.ipa --target "$GITHUB_SHA" --title "iOS $VN (unsigned)" --notes "Must be signed before it will install on an iPhone or iPad." || gh release upload "ios-v$VN" ios/Workout-unsigned.ipa --clobber

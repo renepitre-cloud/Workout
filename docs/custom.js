@@ -10,7 +10,8 @@ const TYPES={
  'Full body':[6,['dbPress','cableRow','legExt','hipThrust','altCurl','ropeTri','plank','stepUp','highRow','bridge']],
  Stretch:[3,['catCow','quadStretch','hockey']]};
 const SHORT={Shoulders:'Shldr','Full body':'Full'},PFIX=Object.assign({},FIXREP,{bike:'15 min',treadmill:'15 min',elliptical:'15 min',rower:'10 min',quadStretch:'hold',hockey:'hold',ropes:'30 s',climber:'20/side',burpee:'7',bicycle:'15/side',kneeRaise:'12',declineSitup:'15',ballHyper:'10',abRoller:'15',hipDrop:'12',ladderSide:'1 length',ladderKick:'1 length',ladderCross:'1 length',ladderKnee:'1 length',tankPull:'x1',frog:'12'});
-const ONE=id=>EX[id][3]===2||['catCow','quadStretch','hockey'].includes(id)?1:0;
+Object.assign(PFIX,LIBFIX);for(const t in LIBTYPE)TYPES[t][1].push(...LIBTYPE[t]);
+const ONE=id=>EX[id][3]===2||['catCow','quadStretch','hockey','pendulum'].includes(id)?1:0;
 const mk=id=>['',id,PFIX[id]||'','',ONE(id)],relab=a=>{a.forEach((x,i)=>x[0]=String(i+1));return a;};
 function fill(t){const [n,l]=TYPES[t],ids=l.filter(k=>risk(k).lv<2).slice(0,n);if(!['Cardio','Stretch'].includes(t)&&risk('catCow').lv<2)ids.push('catCow');return relab(ids.map(mk));}
 const isC=ph=>!!(PH[ph]&&PH[ph].custom);

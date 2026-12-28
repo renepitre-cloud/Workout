@@ -1,6 +1,6 @@
 # Workout
 
-Exercise demos, a weekly and monthly schedule, a custom plan builder and an injury filter. Works offline. By RPautomation.
+114 exercises with animated demos, a weekly and monthly schedule, a custom plan builder, ranks for each muscle area and an injury filter. Works offline. By RPautomation.
 
 ## Install
 
@@ -8,7 +8,7 @@ Exercise demos, a weekly and monthly schedule, a custom plan builder and an inju
 
 **iPhone or iPad (no Apple account needed):** open the web app in Safari, tap Share, then Add to Home Screen. The web app is the `docs` folder, served by GitHub Pages.
 
-**iOS app file:** GitHub Actions builds an unsigned `.ipa`. It must be signed with an Apple ID or developer account before it will install.
+**iOS app file:** GitHub Actions builds an unsigned `.ipa` and posts it on the Releases page. It must be signed with an Apple ID or developer account before it will install.
 
 ## Privacy
 
