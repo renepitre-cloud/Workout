@@ -1,0 +1,1 @@
+const APP={"code": 4, "version": "1.3", "notes": ["About screen with your version and what's new", "Checks for updates and tells you when one is ready", "Save and load a backup of your workouts", "Works on iPhone and iPad as a home-screen app"]};

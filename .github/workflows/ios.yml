@@ -1,0 +1,29 @@
+name: Build iOS app (unsigned)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios/**', 'version.json', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build
+        shell: bash -eo pipefail {0}
+        run: |
+          VN=$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')
+          VC=$(python3 -c 'import json;print(json.load(open("version.json"))["code"])')
+          cd ios && xcodegen
+          xcodebuild -project Workout.xcodeproj -scheme Workout -configuration Release -sdk iphoneos -derivedDataPath dd CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=$VN CURRENT_PROJECT_VERSION=$VC build | tail -40
+          test -f dd/Build/Products/Release-iphoneos/Workout.app/www/index.html
+          mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/Workout.app Payload/
+          zip -qry Workout-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Workout-unsigned-ipa
+          path: ios/Workout-unsigned.ipa
+          if-no-files-found: error
