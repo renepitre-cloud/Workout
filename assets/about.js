@@ -1,6 +1,9 @@
 /* About screen, update check, backup. Updates are read from the public repository; the app sends no workout data. */
 const REPO='renepitre-cloud/Workout',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',APKURL='https://github.com/'+REPO+'/raw/main/release/RPworkoutpump.apk';
 const IOS=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.app),WEB=!window.Android&&!IOS;
+/* Web version opened in a browser tab on an iPhone or iPad: show how to install it. The installed copy keeps its own data, so install first. */
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const installCard=()=>WEB&&APPLE&&!INSTALLED?`<div class="card" style="margin:0 0 16px;border-color:var(--teal)"><b>Install on your ${/iPhone/.test(navigator.userAgent)?'iPhone':'iPad'}</b><ol><li>Open this page in Safari.</li><li>Tap Share <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M8 13V2M4.500 5L8 1.500 11.500 5M4 8H2v10.500h12V8h-2"/></svg>. If you don’t see it, look in the ••• menu.</li><li>Tap Add to Home Screen, then Add.</li></ol><p class="sm mut">Do this before you build a plan. The installed app starts fresh and doesn’t copy what you enter on this page.</p></div>`:'';
 let U={state:''};
 if(WEB&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const upd=()=>S.upd&&S.upd.code>APP.code?S.upd:null;
