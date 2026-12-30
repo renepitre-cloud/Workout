@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="app_name">Workout</string><color name="brand">#11706a</color><color name="bg">#f1f5f3</color>
+<resources><string name="app_name">RPworkoutpump</string><color name="brand">#11706a</color><color name="bg">#f1f5f3</color>
 <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/bg</item><item name="android:colorPrimary">@color/brand</item><item name="android:colorAccent">@color/brand</item><item name="android:statusBarColor">@color/brand</item></style></resources>

@@ -1,1 +1,1 @@
-const APP={"code": 8, "version": "1.7", "notes": ["Removed the Trained with box from workouts"]};
+const APP={"code": 9, "version": "1.8", "notes": ["New name: RPworkoutpump", "Your plans, logs and settings carry over from Workout"]};

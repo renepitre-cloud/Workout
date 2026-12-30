@@ -11,7 +11,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Workout
+        CFBundleDisplayName: RPworkoutpump
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSCameraUsageDescription: Take a photo of a gym sheet to add it to your plan.

@@ -1,10 +1,10 @@
-# Workout
+# RPworkoutpump
 
 114 exercises with animated demos, a weekly and monthly schedule, a custom plan builder, ranks for each muscle area, an injury filter, and gym sheets read from a photo or PDF on the phone. Works offline. By RPautomation.
 
 ## Install
 
-**Android:** download [release/Workout.apk](release/Workout.apk), open it and allow the install.
+**Android:** download [release/RPworkoutpump.apk](release/RPworkoutpump.apk), open it and allow the install.
 
 **iPhone or iPad (no Apple account needed):** open the web app in Safari, tap Share, then Add to Home Screen. The web app is the `docs` folder, served by GitHub Pages.
 
@@ -17,7 +17,7 @@ Plans, weights and injury settings stay on the device. The daily update check re
 ## Release a new version
 
 1. Raise `code` and `version` in `version.json` and write the notes.
-2. Run `./make_web.sh`, then `./build.sh release/Workout.apk`. This needs the private signing key.
+2. Run `./make_web.sh`, then `./build.sh release/RPworkoutpump.apk` and copy it to `release/Workout.apk`, which versions up to 1.7 download. This needs the private signing key.
 3. Commit and push. Installed apps see the new version within a day.
 
 The drawings, tips and injury filter are general guidance, not medical advice.

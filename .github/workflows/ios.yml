@@ -22,14 +22,14 @@ jobs:
           xcodebuild -project Workout.xcodeproj -scheme Workout -configuration Release -sdk iphoneos -derivedDataPath dd CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=$VN CURRENT_PROJECT_VERSION=$VC build | tail -40
           test -f dd/Build/Products/Release-iphoneos/Workout.app/www/index.html
           mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/Workout.app Payload/
-          zip -qry Workout-unsigned.ipa Payload
+          zip -qry RPworkoutpump-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: Workout-unsigned-ipa
-          path: ios/Workout-unsigned.ipa
+          name: RPworkoutpump-unsigned-ipa
+          path: ios/RPworkoutpump-unsigned.ipa
           if-no-files-found: error
       - name: Post to Releases
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           VN=$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')
-          gh release create "ios-v$VN" ios/Workout-unsigned.ipa --target "$GITHUB_SHA" --title "iOS $VN (unsigned)" --notes "Must be signed before it will install on an iPhone or iPad." || gh release upload "ios-v$VN" ios/Workout-unsigned.ipa --clobber
+          gh release create "ios-v$VN" ios/RPworkoutpump-unsigned.ipa --target "$GITHUB_SHA" --title "RPworkoutpump for iOS $VN (unsigned)" --notes "Must be signed before it will install on an iPhone or iPad." || gh release upload "ios-v$VN" ios/RPworkoutpump-unsigned.ipa --clobber

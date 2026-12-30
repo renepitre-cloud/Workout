@@ -8,6 +8,6 @@ done
 cp web/* docs/; touch docs/.nojekyll
 python3 - <<'P'
 p='docs/index.html'; s=open(p).read()
-s=s.replace('</title>','</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Workout"><meta name="theme-color" content="#f1f5f3">',1)
+s=s.replace('</title>','</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="RPworkoutpump"><meta name="theme-color" content="#f1f5f3">',1)
 open(p,'w').write(s)
 P
